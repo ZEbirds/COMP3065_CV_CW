@@ -1,0 +1,13 @@
+CW/Task1/data/
+CW/Task2/data/
+# CW/Task1/results/Task1_MobileNetV2/best_mobilenetv2_model.pth
+# CW/Task1/results/Task1_MobileNetV3/best_mobilenetv3_model.pth
+# CW/Task1/results/Task1_ResNet18/best_resnet18_model.pth
+# CW/Task1/results/Task1_ResNet34/best_resnet34_model.pth
+# CW/Task1/results/Task1_ResNet50_without_FT/best_resnet50_model.pth
+CW/Task1/results/Task1_VGG16/best_vgg16_model.pth
+# CW/Task2/results/Ablation_NoAug/best_model_no_aug.pth
+# CW/Task2/results/Ablation_NoDropout/best_model_no_dropout.pth
+# CW/Task2/results/Ablation_NoScheduler/best_model_no_scheduler.pth
+# CW/Task2/results/Task2_Baseline/best_model_baseline.pth
+# CW/Task2/results/Task2_Shallow_Baseline/best_model_baseline.pth

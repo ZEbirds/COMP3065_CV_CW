@@ -1,0 +1,13 @@
+# PyTorch and Torchvision for Deep Learning
+torch
+torchvision
+
+# Scientific computing
+numpy
+
+# Machine learning utilities (for confusion matrix)
+scikit-learn
+
+# Plotting and visualization
+matplotlib
+seaborn

@@ -1,0 +1,259 @@
+(CV) csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW$ python3 Task1.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 792M/792M [03:22<00:00, 3.90MB/s]
+100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████| 19.2M/19.2M [00:06<00:00, 2.97MB/s]
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 ResNet-18 预训练模型...
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/5] - Train Loss: 2.2826, Train Acc: 48.91% | Val Loss: 1.2841, Val Acc: 77.19%
+FE Epoch [2/5] - Train Loss: 0.9295, Train Acc: 84.86% | Val Loss: 0.7781, Val Acc: 83.76%
+FE Epoch [3/5] - Train Loss: 0.6126, Train Acc: 88.29% | Val Loss: 0.6269, Val Acc: 85.85%
+FE Epoch [4/5] - Train Loss: 0.4897, Train Acc: 89.97% | Val Loss: 0.5519, Val Acc: 85.88%
+FE Epoch [5/5] - Train Loss: 0.4076, Train Acc: 91.68% | Val Loss: 0.5157, Val Acc: 86.64%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/5] - Train Loss: 0.3043, Train Acc: 92.01% | Val Loss: 0.4050, Val Acc: 87.27%
+FT Epoch [2/5] - Train Loss: 0.1004, Train Acc: 98.37% | Val Loss: 0.3568, Val Acc: 88.93%
+FT Epoch [3/5] - Train Loss: 0.0498, Train Acc: 99.48% | Val Loss: 0.3441, Val Acc: 89.40%
+FT Epoch [4/5] - Train Loss: 0.0290, Train Acc: 99.76% | Val Loss: 0.3525, Val Acc: 89.34%
+FT Epoch [5/5] - Train Loss: 0.0190, Train Acc: 99.84% | Val Loss: 0.3489, Val Acc: 89.48%
+
+📊 正在生成大作业报告图表...
+  -> 已保存训练曲线图至 results/Task1_Training_Curves.png
+  -> 已保存混淆矩阵图至 results/Task1_Confusion_Matrix.png
+🎉 Task 1 代码执行完毕！你可以将生成的图表直接插入大作业报告中了。
+
+
+(CV) csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW$ python3 Task1_with_Resnet34.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 ResNet-34 预训练模型...
+Downloading: "https://download.pytorch.org/models/resnet34-b627a593.pth" to /home/csl-p920/.cache/torch/hub/checkpoints/resnet34-b627a593.pth
+100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████| 83.3M/83.3M [00:11<00:00, 7.28MB/s]
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/5] - Train Loss: 2.1763, Train Acc: 52.72% | Val Loss: 1.0807, Val Acc: 79.83%
+FE Epoch [2/5] - Train Loss: 0.7836, Train Acc: 86.47% | Val Loss: 0.6513, Val Acc: 85.75%
+FE Epoch [3/5] - Train Loss: 0.5080, Train Acc: 89.89% | Val Loss: 0.5117, Val Acc: 87.38%
+FE Epoch [4/5] - Train Loss: 0.3885, Train Acc: 92.31% | Val Loss: 0.4551, Val Acc: 88.55%
+FE Epoch [5/5] - Train Loss: 0.3286, Train Acc: 93.32% | Val Loss: 0.4329, Val Acc: 87.63%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/5] - Train Loss: 0.2802, Train Acc: 91.63% | Val Loss: 0.3772, Val Acc: 87.82%
+FT Epoch [2/5] - Train Loss: 0.0718, Train Acc: 98.59% | Val Loss: 0.3294, Val Acc: 89.34%
+FT Epoch [3/5] - Train Loss: 0.0307, Train Acc: 99.65% | Val Loss: 0.3348, Val Acc: 89.59%
+FT Epoch [4/5] - Train Loss: 0.0198, Train Acc: 99.65% | Val Loss: 0.3048, Val Acc: 90.62%
+FT Epoch [5/5] - Train Loss: 0.0124, Train Acc: 99.84% | Val Loss: 0.2997, Val Acc: 90.98%
+
+📊 正在生成大作业报告图表...
+  -> 已保存训练曲线图至 results/results_resnet34/Task1_Training_Curves.png
+  -> 已保存混淆矩阵图至 results/results_resnet34/Task1_Confusion_Matrix.png
+🎉 Task 1 代码执行完毕！你可以将生成的图表直接插入大作业报告中了。
+
+(CV) csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW$ python3 Task1_with_Resnet34.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 ResNet-34 预训练模型...
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/10] - Train Loss: 2.1810, Train Acc: 52.39% | Val Loss: 1.0922, Val Acc: 81.60%
+FE Epoch [2/10] - Train Loss: 0.7824, Train Acc: 86.63% | Val Loss: 0.6484, Val Acc: 86.51%
+FE Epoch [3/10] - Train Loss: 0.5145, Train Acc: 90.14% | Val Loss: 0.5285, Val Acc: 87.27%
+FE Epoch [4/10] - Train Loss: 0.3978, Train Acc: 91.01% | Val Loss: 0.4531, Val Acc: 88.23%
+FE Epoch [5/10] - Train Loss: 0.3242, Train Acc: 93.32% | Val Loss: 0.4275, Val Acc: 88.20%
+FE Epoch [6/10] - Train Loss: 0.2869, Train Acc: 93.64% | Val Loss: 0.4017, Val Acc: 88.53%
+FE Epoch [7/10] - Train Loss: 0.2503, Train Acc: 94.62% | Val Loss: 0.3848, Val Acc: 88.93%
+FE Epoch [8/10] - Train Loss: 0.2254, Train Acc: 95.14% | Val Loss: 0.3802, Val Acc: 88.66%
+FE Epoch [9/10] - Train Loss: 0.2090, Train Acc: 95.35% | Val Loss: 0.3600, Val Acc: 89.26%
+FE Epoch [10/10] - Train Loss: 0.1901, Train Acc: 95.82% | Val Loss: 0.3621, Val Acc: 89.13%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/5] - Train Loss: 0.2283, Train Acc: 92.50% | Val Loss: 0.4333, Val Acc: 86.62%
+FT Epoch [2/5] - Train Loss: 0.0603, Train Acc: 98.67% | Val Loss: 0.3670, Val Acc: 88.91%
+FT Epoch [3/5] - Train Loss: 0.0239, Train Acc: 99.54% | Val Loss: 0.3358, Val Acc: 89.72%
+FT Epoch [4/5] - Train Loss: 0.0196, Train Acc: 99.65% | Val Loss: 0.3362, Val Acc: 90.02%
+FT Epoch [5/5] - Train Loss: 0.0110, Train Acc: 99.84% | Val Loss: 0.3343, Val Acc: 90.00%
+
+📊 正在生成大作业报告图表...
+  -> 已保存训练曲线图至 results/results_resnet34/Task1_Training_Curves.png
+  -> 已保存混淆矩阵图至 results/results_resnet34/Task1_Confusion_Matrix.png
+🎉 Task 1 代码执行完毕！你可以将生成的图表直接插入大作业报告中了。
+
+(CV) csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW$ python3 Task1_with_MobileNetV2.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 MobileNetV2 预训练模型...
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/5] - Train Loss: 2.4647, Train Acc: 55.62% | Val Loss: 1.6252, Val Acc: 76.67%
+FE Epoch [2/5] - Train Loss: 1.1733, Train Acc: 83.78% | Val Loss: 1.0585, Val Acc: 80.51%
+FE Epoch [3/5] - Train Loss: 0.7737, Train Acc: 88.37% | Val Loss: 0.8431, Val Acc: 82.28%
+FE Epoch [4/5] - Train Loss: 0.5987, Train Acc: 89.76% | Val Loss: 0.7307, Val Acc: 82.47%
+FE Epoch [5/5] - Train Loss: 0.5023, Train Acc: 91.01% | Val Loss: 0.6711, Val Acc: 83.57%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/5] - Train Loss: 0.3184, Train Acc: 92.42% | Val Loss: 0.4432, Val Acc: 87.03%
+FT Epoch [2/5] - Train Loss: 0.1726, Train Acc: 96.39% | Val Loss: 0.4161, Val Acc: 87.76%
+FT Epoch [3/5] - Train Loss: 0.1126, Train Acc: 98.34% | Val Loss: 0.3957, Val Acc: 87.38%
+FT Epoch [4/5] - Train Loss: 0.0814, Train Acc: 98.99% | Val Loss: 0.3726, Val Acc: 88.88%
+FT Epoch [5/5] - Train Loss: 0.0616, Train Acc: 99.35% | Val Loss: 0.3687, Val Acc: 88.69%
+
+📊 正在生成大作业报告图表...
+  -> 已保存训练曲线图至 results/results_MobileNetV2/Task1_Training_Curves.png
+  -> 已保存混淆矩阵图至 results/results_MobileNetV2/Task1_Confusion_Matrix.png
+🎉 Task 1 代码执行完毕！你可以将生成的图表直接插入大作业报告中了。
+
+
+ csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW$ python3 Task1_with_MobileNetV2.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 MobileNetV2 预训练模型...
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/15] - Train Loss: 2.4826, Train Acc: 54.95% | Val Loss: 1.6303, Val Acc: 75.06%
+FE Epoch [2/15] - Train Loss: 1.1606, Train Acc: 84.40% | Val Loss: 1.0472, Val Acc: 81.00%
+FE Epoch [3/15] - Train Loss: 0.7692, Train Acc: 88.18% | Val Loss: 0.8246, Val Acc: 82.12%
+FE Epoch [4/15] - Train Loss: 0.5963, Train Acc: 89.59% | Val Loss: 0.7327, Val Acc: 83.02%
+FE Epoch [5/15] - Train Loss: 0.4883, Train Acc: 91.39% | Val Loss: 0.6670, Val Acc: 83.95%
+FE Epoch [6/15] - Train Loss: 0.4289, Train Acc: 91.82% | Val Loss: 0.6280, Val Acc: 83.65%
+FE Epoch [7/15] - Train Loss: 0.3762, Train Acc: 92.74% | Val Loss: 0.5896, Val Acc: 84.55%
+FE Epoch [8/15] - Train Loss: 0.3332, Train Acc: 94.16% | Val Loss: 0.5685, Val Acc: 84.36%
+FE Epoch [9/15] - Train Loss: 0.3052, Train Acc: 94.38% | Val Loss: 0.5460, Val Acc: 84.19%
+FE Epoch [10/15] - Train Loss: 0.2733, Train Acc: 95.43% | Val Loss: 0.5447, Val Acc: 84.38%
+FE Epoch [11/15] - Train Loss: 0.2505, Train Acc: 95.57% | Val Loss: 0.5392, Val Acc: 84.27%
+FE Epoch [12/15] - Train Loss: 0.2349, Train Acc: 96.25% | Val Loss: 0.5218, Val Acc: 84.68%
+FE Epoch [13/15] - Train Loss: 0.2199, Train Acc: 96.47% | Val Loss: 0.5145, Val Acc: 84.55%
+FE Epoch [14/15] - Train Loss: 0.2040, Train Acc: 96.58% | Val Loss: 0.5125, Val Acc: 84.46%
+FE Epoch [15/15] - Train Loss: 0.1885, Train Acc: 96.98% | Val Loss: 0.5015, Val Acc: 84.76%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/10] - Train Loss: 0.1465, Train Acc: 96.68% | Val Loss: 0.4277, Val Acc: 86.18%
+FT Epoch [2/10] - Train Loss: 0.0729, Train Acc: 98.94% | Val Loss: 0.4108, Val Acc: 87.30%
+FT Epoch [3/10] - Train Loss: 0.0459, Train Acc: 99.57% | Val Loss: 0.4056, Val Acc: 87.54%
+FT Epoch [4/10] - Train Loss: 0.0365, Train Acc: 99.70% | Val Loss: 0.3932, Val Acc: 88.12%
+FT Epoch [5/10] - Train Loss: 0.0253, Train Acc: 99.95% | Val Loss: 0.3946, Val Acc: 88.12%
+FT Epoch [6/10] - Train Loss: 0.0186, Train Acc: 99.86% | Val Loss: 0.3984, Val Acc: 88.23%
+FT Epoch [7/10] - Train Loss: 0.0150, Train Acc: 100.00% | Val Loss: 0.4020, Val Acc: 88.17%
+FT Epoch [8/10] - Train Loss: 0.0130, Train Acc: 99.97% | Val Loss: 0.3957, Val Acc: 88.53%
+FT Epoch [9/10] - Train Loss: 0.0109, Train Acc: 99.97% | Val Loss: 0.4014, Val Acc: 87.71%
+FT Epoch [10/10] - Train Loss: 0.0081, Train Acc: 100.00% | Val Loss: 0.3992, Val Acc: 88.39%
+
+📊 正在生成大作业报告图表...
+  -> 已保存训练曲线图至 results/results_MobileNetV2/Task1_Training_Curves.png
+  -> 已保存混淆矩阵图至 results/results_MobileNetV2/Task1_Confusion_Matrix.png
+🎉 Task 1 代码执行完毕！你可以将生成的图表直接插入大作业报告中了。
+
+ csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW$ python3 Task1_with_Resnet50.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 ResNet-50 预训练模型...
+Downloading: "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" to /home/csl-p920/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 97.8M/97.8M [02:58<00:00, 574kB/s]
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/10] - Train Loss: 2.3098, Train Acc: 62.69% | Val Loss: 1.4585, Val Acc: 84.22%
+FE Epoch [2/10] - Train Loss: 0.8623, Train Acc: 92.07% | Val Loss: 0.8246, Val Acc: 87.41%
+FE Epoch [3/10] - Train Loss: 0.4758, Train Acc: 94.84% | Val Loss: 0.6111, Val Acc: 88.42%
+FE Epoch [4/10] - Train Loss: 0.3370, Train Acc: 96.20% | Val Loss: 0.5284, Val Acc: 88.99%
+FE Epoch [5/10] - Train Loss: 0.2545, Train Acc: 97.39% | Val Loss: 0.4537, Val Acc: 89.70%
+FE Epoch [6/10] - Train Loss: 0.2066, Train Acc: 97.53% | Val Loss: 0.4231, Val Acc: 89.78%
+FE Epoch [7/10] - Train Loss: 0.1698, Train Acc: 98.04% | Val Loss: 0.3981, Val Acc: 90.19%
+FE Epoch [8/10] - Train Loss: 0.1442, Train Acc: 98.64% | Val Loss: 0.3787, Val Acc: 89.81%
+FE Epoch [9/10] - Train Loss: 0.1219, Train Acc: 98.91% | Val Loss: 0.3559, Val Acc: 89.97%
+FE Epoch [10/10] - Train Loss: 0.1077, Train Acc: 99.08% | Val Loss: 0.3518, Val Acc: 90.41%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/5] - Train Loss: 0.0654, Train Acc: 98.34% | Val Loss: 0.2811, Val Acc: 90.65%
+FT Epoch [2/5] - Train Loss: 0.0155, Train Acc: 99.76% | Val Loss: 0.2730, Val Acc: 91.77%
+FT Epoch [3/5] - Train Loss: 0.0075, Train Acc: 99.92% | Val Loss: 0.2816, Val Acc: 91.85%
+FT Epoch [4/5] - Train Loss: 0.0057, Train Acc: 99.89% | Val Loss: 0.3149, Val Acc: 90.92%
+FT Epoch [5/5] - Train Loss: 0.0079, Train Acc: 99.89% | Val Loss: 0.2947, Val Acc: 91.39%
+
+📊 正在生成大作业报告图表...
+  -> 已保存训练曲线图至 results/results_resnet50/Task1_Training_Curves.png
+  -> 已保存混淆矩阵图至 results/results_resnet50/Task1_Confusion_Matrix.png
+🎉 Task 1 代码执行完毕！你可以将生成的图表直接插入大作业报告中了。
+
+(CV) csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW$ python3 Task1_with_MobileNetV3.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 MobileNetV3 预训练模型...
+Downloading: "https://download.pytorch.org/models/mobilenet_v3_large-5c1a4163.pth" to /home/csl-p920/.cache/torch/hub/checkpoints/mobilenet_v3_large-5c1a4163.pth
+100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████| 21.1M/21.1M [00:03<00:00, 6.59MB/s]
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/5] - Train Loss: 1.3777, Train Acc: 65.52% | Val Loss: 0.5090, Val Acc: 84.25%
+FE Epoch [2/5] - Train Loss: 0.3576, Train Acc: 88.64% | Val Loss: 0.4312, Val Acc: 86.54%
+FE Epoch [3/5] - Train Loss: 0.2194, Train Acc: 93.45% | Val Loss: 0.4453, Val Acc: 85.75%
+FE Epoch [4/5] - Train Loss: 0.1693, Train Acc: 94.89% | Val Loss: 0.4927, Val Acc: 84.74%
+FE Epoch [5/5] - Train Loss: 0.1134, Train Acc: 96.82% | Val Loss: 0.5655, Val Acc: 83.65%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/5] - Train Loss: 0.0561, Train Acc: 98.75% | Val Loss: 0.4919, Val Acc: 86.40%
+FT Epoch [2/5] - Train Loss: 0.0242, Train Acc: 99.48% | Val Loss: 0.5256, Val Acc: 85.31%
+FT Epoch [3/5] - Train Loss: 0.0131, Train Acc: 99.81% | Val Loss: 0.5484, Val Acc: 86.05%
+FT Epoch [4/5] - Train Loss: 0.0104, Train Acc: 99.70% | Val Loss: 0.6011, Val Acc: 85.12%
+FT Epoch [5/5] - Train Loss: 0.0086, Train Acc: 99.81% | Val Loss: 0.5717, Val Acc: 85.25%
+
+📊 正在生成大作业报告图表...
+  -> 已保存训练曲线图至 results/results_MobileNetV3/Task1_Training_Curves.png
+  -> 已保存混淆矩阵图至 results/results_MobileNetV3/Task1_Confusion_Matrix.png
+
+
+  (CV) csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW/Task1$ python3 Task1_with_VGG16.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 VGG16 预训练模型...
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/5] - Train Loss: 1.5168, Train Acc: 61.79% | Val Loss: 0.8099, Val Acc: 77.71%
+FE Epoch [2/5] - Train Loss: 0.8247, Train Acc: 79.46% | Val Loss: 0.8246, Val Acc: 79.04%
+FE Epoch [3/5] - Train Loss: 0.8485, Train Acc: 81.66% | Val Loss: 0.8040, Val Acc: 79.72%
+FE Epoch [4/5] - Train Loss: 0.8478, Train Acc: 84.32% | Val Loss: 0.8618, Val Acc: 82.26%
+FE Epoch [5/5] - Train Loss: 0.8089, Train Acc: 87.20% | Val Loss: 1.2048, Val Acc: 80.16%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/5] - Train Loss: 0.4641, Train Acc: 87.28% | Val Loss: 0.6700, Val Acc: 80.73%
+FT Epoch [2/5] - Train Loss: 0.2202, Train Acc: 93.72% | Val Loss: 0.6442, Val Acc: 80.78%
+FT Epoch [3/5] - Train Loss: 0.1781, Train Acc: 94.95% | Val Loss: 0.7039, Val Acc: 83.51%
+FT Epoch [4/5] - Train Loss: 0.1504, Train Acc: 95.92% | Val Loss: 0.6594, Val Acc: 83.48%
+
+csl-p920@p920:~/Zibo Zheng/ZiboZHeng/COMP3065/CW/Task1$ python3 Task1_with_VGG16.py 
+🚀 Using device: cuda
+📦 正在检查/下载 Oxford-IIIT Pet 数据集...
+✅ 数据集就绪！共 37 个宠物类别。训练集图片数: 3680，测试集图片数: 3669
+🧠 加载 VGG16 预训练模型...
+
+⚙️ 阶段 1: Feature Extraction (训练分类头)
+FE Epoch [1/10] - Train Loss: 1.4609, Train Acc: 61.77% | Val Loss: 0.8145, Val Acc: 77.49%
+FE Epoch [2/10] - Train Loss: 0.9164, Train Acc: 79.08% | Val Loss: 1.1172, Val Acc: 73.10%
+FE Epoch [3/10] - Train Loss: 0.7251, Train Acc: 84.08% | Val Loss: 0.9740, Val Acc: 78.88%
+FE Epoch [4/10] - Train Loss: 0.8245, Train Acc: 84.65% | Val Loss: 1.1637, Val Acc: 79.80%
+FE Epoch [5/10] - Train Loss: 0.8768, Train Acc: 86.47% | Val Loss: 1.1419, Val Acc: 80.84%
+FE Epoch [6/10] - Train Loss: 1.0133, Train Acc: 86.74% | Val Loss: 1.6118, Val Acc: 77.71%
+FE Epoch [7/10] - Train Loss: 1.0361, Train Acc: 87.47% | Val Loss: 1.9985, Val Acc: 78.93%
+FE Epoch [8/10] - Train Loss: 1.4116, Train Acc: 86.77% | Val Loss: 1.9703, Val Acc: 80.19%
+FE Epoch [9/10] - Train Loss: 1.4193, Train Acc: 88.15% | Val Loss: 2.0296, Val Acc: 81.47%
+FE Epoch [10/10] - Train Loss: 1.4813, Train Acc: 89.16% | Val Loss: 3.0643, Val Acc: 77.71%
+
+⚙️ 阶段 2: Fine-Tuning (全局微调)
+FT Epoch [1/5] - Train Loss: 0.5533, Train Acc: 87.15% | Val Loss: 0.7909, Val Acc: 79.61%
+FT Epoch [2/5] - Train Loss: 0.2678, Train Acc: 93.29% | Val Loss: 0.7836, Val Acc: 80.57%
+FT Epoch [3/5] - Train Loss: 0.1737, Train Acc: 95.41% | Val Loss: 0.8565, Val Acc: 80.98%
+FT Epoch [4/5] - Train Loss: 0.1958, Train Acc: 95.00% | Val Loss: 0.8513, Val Acc: 78.90%
+FT Epoch [5/5] - Train Loss: 0.1552, Train Acc: 96.25% | Val Loss: 0.7414, Val Acc: 83.02%
+
+📊 正在生成大作业报告图表...
+  -> 已保存训练曲线图至 results/results_VGG16/Task1_Training_Curves.png
+  -> 已保存混淆矩阵图至 results/results_VGG16/Task1_Confusion_Matrix.png
+🎉 Task 1 代码执行完毕！你可以将生成的图表直接插入大作业报告中了。
+

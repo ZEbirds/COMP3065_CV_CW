@@ -1,0 +1,236 @@
+\documentclass[twocolumn,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, top=1in, left=0.75in, right=0.75in, bottom=1in}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+% --------------------------------------------------------------------------
+% Title and author information
+% --------------------------------------------------------------------------
+\title{COMP3065 Coursework: Image Classification using CNNs and Transfer Learning}
+\author{Zibo Zheng (Student ID: 20515130)\\ \texttt{ssyzz32@nottingham.edu.cn}}
+\date{\today}
+
+\begin{document}
+	
+	\maketitle
+	
+    \begin{abstract}
+		This report investigates fine-grained image classification on the Oxford-IIIT Pet Dataset. Two methodologies were evaluated: full fine-tuning of pretrained models (ResNet, VGG, MobileNet) and a custom Convolutional Neural Network (CNN) trained from scratch. To combat overfitting on the limited dataset, a rigorous ablation study was conducted as the primary experimental improvement, isolating the impacts of data augmentation, dropout, and learning rate scheduling. The fully optimized custom multi-scale CNN achieved highly competitive results, demonstrating the critical necessity of co-deploying data-level and structural regularization in resource-constrained environments.
+	\end{abstract}
+	
+	\paragraph*{Keywords:}
+	Computer vision, fine-grained classification, Oxford-IIIT Pet, convolutional neural networks, transfer learning, PyTorch.
+	
+	% --------------------------------------------------------------------------
+	% Introduction
+	% --------------------------------------------------------------------------
+	\section{Introduction}
+	\label{sec:intro}
+	
+	Image classification is a foundational task in computer vision, fundamentally transformed by Convolutional Neural Networks (CNNs). However, fine-grained classification, such as distinguishing between specific animal breeds remains challenging due to high intra-class variance and subtle inter-class differences. 
+	
+    This coursework systematically evaluates PyTorch-based CNNs on the Oxford-IIIT Pet Dataset, chosen specifically to test feature extraction limits on highly confusable classes. The project pursues two objectives: adapting pre-existing architectures via transfer learning (Task 1), and engineering an efficient custom CNN from scratch (Task 2).
+	
+	Furthermore, this report systematically evaluates the impact of experimental optimization techniques. Through an ablation study, the isolated and synergistic effects of data augmentation, structural regularization, and learning rate scheduling are analyzed. The remainder of this report details the methodology, presents comparative quantitative results, and discusses the broader implications of these findings.
+	
+	% --------------------------------------------------------------------------
+	% Methodology
+	% --------------------------------------------------------------------------
+	\section{Methodology}
+	\label{sec:methodology}
+	
+	\subsection{Dataset and Preprocessing}
+	The Oxford-IIIT Pet dataset comprises 7,349 images across 37 categories of cats and dogs. The dataset was split into training (3,680) and validation (3,669) sets. Given the dataset's limited size, aggressive data augmentation was applied to the training split to prevent overfitting, including \texttt{RandomResizedCrop}, \texttt{RandomHorizontalFlip}, and \texttt{ColorJitter}. These techniques force the network to learn invariant morphological features. All images were resized to $224 \times 224$ pixels and normalized using standard ImageNet channel means and standard deviations.
+	
+    \subsection{Custom CNN Architecture}
+	Standard deep CNNs often suffer from vanishing gradients and severe overfitting when trained on small datasets without priors. To address this, a bespoke "wide but shallow" custom CNN was engineered with progressive spatial downsampling.
+
+    To ensure computational efficiency, the network begins with an aggressive stem (input: $224\times224\times3$), utilizing strided convolutions and max pooling to rapidly down-sample the spatial resolution to $56\times56\times64$. The core feature extractor utilizes five stacked dual-path blocks. Within each block, intermediate feature maps are split into parallel $3\times3$ and $5\times5$ convolutional branches, each producing half of the output channels which are then concatenated channel-wise. This multi-scale approach captures both fine-grained local textures like fur patterns and macroscopic structural outlines like jaw shapes concurrently.
+    
+    The concatenated outputs are followed by Batch Normalization and ReLU activations. By applying max pooling strategically after the 1st, 3rd, and 5th blocks, the tensor dimensions are systematically compressed spatially ($56\times56\rightarrow28\times28\rightarrow14\times14\rightarrow7\times7$) while expanding the channel capacity (64 $\rightarrow$ 128 $\rightarrow$ 256 $\rightarrow$ 512).
+    
+    The classification head employs Global Average Pooling to compress the $7\times7\times512$ map into a $1\times1\times512$ vector, drastically reducing the parameter count compared to traditional flattened layers. This is followed by Dropout and a fully connected layer outputting 37 class logits. All layers were initialized using Kaiming Normal to maintain gradient variance across ReLU activations and stabilize early optimization. Table \ref{tab:arch} summarizes the network's layer-by-layer spatial configurations.
+    
+    \begin{table}[htb]
+		\centering
+		\caption{Custom CNN Architecture Overview}
+		\label{tab:arch}
+		\resizebox{\columnwidth}{!}{%
+		\begin{tabular}{lllc}
+			\toprule
+			\textbf{Stage} & \textbf{Operations} & \textbf{Output Shape} & \textbf{Purpose} \\
+			\midrule
+			Stem & Conv3$\times$3 (s=2), Conv3$\times$3, MaxPool & $56\times56\times64$ & Rapid downsampling \\
+			Block 1 & DualPath(128) + MaxPool & $28\times28\times128$ & Local texture \\
+			Block 2-3 & DualPath(256)$\times$2 + MaxPool & $14\times14\times256$ & Semantic refinement \\
+			Block 4-5 & DualPath(512)$\times$2 + MaxPool & $7\times7\times512$ & Shape consolidation \\
+			Head & GAP + Dropout(0.5) + FC & 37 (Logits) & Parameter-efficient classifier \\
+			\bottomrule
+		\end{tabular}%
+		}
+	\end{table}
+	
+	\subsection{Transfer Learning with Pretrained Models}
+	To establish a robust transfer learning baseline, six architectures across the ResNet (18, 34, 50), VGG (16), and MobileNet (V2, V3) families were evaluated. The final classifier layer of each model was replaced with a new linear layer matching the 37 dataset classes.
+	
+	A full fine-tuning strategy (unfreezing all base layers) was selected over feature extraction. While ImageNet weights provide excellent macro-level object detection priors, fine-grained pet classification requires specialized low-level texture recognition. Full fine-tuning allows the hierarchical feature maps to dynamically adapt to specific inter-class nuances of pet breeds.
+	
+	\subsection{Experimental Improvement}
+	The chosen experimental improvement was a systematic optimization pipeline evaluated via an ablation study. Starting from an unoptimized baseline CNN, three improvements were sequentially applied and tested:
+	\begin{enumerate}
+	    \item \textbf{Data Augmentation:} To inject variance.
+	    \item \textbf{Dropout \& $L_2$ Regularization:} To strictly constrain model capacity and penalize large weights.
+	    \item \textbf{Cosine Annealing Scheduler ($T_{\max}$=$100$):} To facilitate smooth learning rate decay into flat minima.
+	\end{enumerate}
+	This methodology allows for precise isolation of how each technique impacts convergence and generalization.
+	
+	\subsection{Training Setup}
+	All models were optimized using the Adam optimizer and Cross-Entropy Loss. The custom CNN (Task 2) was trained for 100 epochs with an initial learning rate of $0.001$ and a weight decay of $10^{-4}$ to ensure full convergence from scratch. The transfer learning models (Task 1) were fine-tuned for 30 epochs (Feature extraction: 10, Fine-tune: 20) with a heavily constrained learning rate of $1\times10^{-4}$ to prevent catastrophic forgetting of the pretrained ImageNet weights. The batch size was standardized at 64 across all experiments.
+	
+	% --------------------------------------------------------------------------
+	% Results
+	% --------------------------------------------------------------------------
+	\section{Results}
+	\label{sec:results}
+	
+	\textbf{Task 1: Transfer Learning Performance}\\
+	\indent As shown in Table \ref{tab:task1}, all pretrained models achieved exceptional validation accuracy, with the deeper ResNet variants demonstrating the strongest classification capabilities. 
+	
+	\begin{table}[htb]
+		\centering
+		\caption{Validation Accuracy of Fine-Tuned Models}
+		\label{tab:task1}
+		\begin{tabular}{lc}
+			\toprule
+			\textbf{Architecture} & \textbf{Best Val Accuracy(\%)} \\
+			\midrule
+			ResNet-18 & 90.27 \\
+			ResNet-34 & 91.11 \\
+            ResNet-50 (30FE) & 90.98 \\
+            \textbf{ResNet-50 (20FE+10FT)} & \textbf{91.77} \\
+			VGG-16 & 87.24 \\
+			MobileNet-V2 & 89.37 \\
+			MobileNet-V3 & 87.57 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	Figure \ref{fig:acc_task1} and Figure \ref{fig:conf_task1} visually detail the performance of the highest-performing transfer learning model, ResNet-50.
+	
+	\begin{figure}[htb]
+		\centering
+		% Make sure to name your ResNet-50 curve image as "Task1_Training_Curves.png"
+		\includegraphics[width=0.9\columnwidth]{Task1_Training_Curves.png}
+		\caption{Training and validation accuracy/loss over epochs for the best Task1 model (ResNet-50).}
+		\label{fig:acc_task1}
+	\end{figure}
+	
+	\begin{figure}[htb]
+		\centering
+        \includegraphics[width=0.9\columnwidth]{Task1_Confusion_Matrix.png}
+		\caption{Confusion matrix for the fully fine-tuned ResNet-50 (Task 1).}
+		\label{fig:conf_task1}
+	\end{figure}
+
+    \noindent \textbf{Task 2: Custom CNN Ablation Study}\\
+
+    \vspace{-0.5cm}
+	\begin{table}[htb]
+		\centering
+		\caption{Ablation Study of Experimental Improvements}
+		\label{tab:task2}
+		\resizebox{\columnwidth}{!}{%
+		\begin{tabular}{lc}
+			\toprule
+			\textbf{Custom Model Configuration} & \textbf{Val Accuracy (\%)} \\
+			\midrule
+            Shallow 4-Layer CNN & 17.01 \\
+			Unoptimized Baseline & 60.48 \\
+			Ablation: No Data Augmentation & 64.57 \\
+			Ablation: No LR Scheduler & 65.52 \\
+			Ablation: No Dropout & 70.78 \\
+			\textbf{Fully Optimized SOTA} & \textbf{73.56} \\
+			\bottomrule
+		\end{tabular}%
+		}
+	\end{table}
+    
+	\begin{figure}[htb]
+		\centering
+		\includegraphics[width=0.9\columnwidth]{Task2_Training_Curves.png}
+		\caption{Training and validation accuracy over epochs for the fully optimized Custom CNN.}
+		\label{fig:acc_custom}
+	\end{figure}
+	
+	\begin{figure}[htb]
+		\centering
+		\includegraphics[width=0.9\columnwidth]{Task2_Confusion_Matrix.png}
+		\caption{Confusion matrix for the fully optimized Custom CNN.}
+		\label{fig:conf_custom}
+	\end{figure}
+
+    Table \ref{tab:task2} illustrates the quantitative impact of the implemented experimental improvements on the custom CNN trained from scratch.
+
+    Figure 3 (Loss and Accuracy curves) and Figure 4 (Confusion matrix with each-class labels) visually detail the performance of the optimized custom CNN.
+	% Figure \ref{fig:acc_custom} displays the stable training and validation trajectories of the fully optimized custom architecture. 
+ %    \indent Figure \ref{fig:conf_custom} visualizes the per-class performance, highlighting specific breed clusters where the custom model excels.
+
+    % --------------------------------------------------------------------------
+	% Discussion and Analysis
+	% --------------------------------------------------------------------------
+	\section{Discussion and Analysis}
+	\label{sec:discussion}
+	
+	\textbf{Transfer Learning Architecture Comparison:} 
+	In Task 1, ResNet-50 emerged as the superior model (91.77\%). Its success is attributed to its deep residual connections, which effectively preserve high-resolution spatial gradients required for fine-grained texture recognition (e.g., distinguishing terrier breeds). In contrast, VGG-16 yielded the lowest performance (87.24\%). Despite its massive parameter count, VGG's dense layers make it highly prone to overfitting on smaller datasets like Oxford-IIIT Pet. The MobileNet variants performed admirably ($\sim$89\%), proving that depth-wise separable convolutions offer a highly efficient trade-off, retaining 97\% of ResNet's accuracy while requiring a fraction of the computational footprint.
+	
+	\textbf{Transfer Learning vs. Custom Architecture:} 
+	The evaluation reveals a clear trade-off between representational power and computational efficiency. Transfer learning, particularly ResNet-50, significantly outperformed the custom model. Its primary strength is bypassing the data-hunger bottleneck; initialized with ImageNet priors, it only needs to map existing high-level features to new classes. However, its weakness is the hardware burden, as deep networks are heavily over-parameterized for a 37-class task. Conversely, the Custom CNN (73.56\%) demonstrates a paradigm of efficiency. Its Dual-Path architecture extracts fine and macro features concurrently, avoiding the vanishing gradient problems of simple shallow networks. Its inherent weakness is its susceptibility to initialization variance and strict reliance on aggressive regularization to prevent memorization. The necessity of this architectural complexity is starkly highlighted by the complete failure of the shallow 4-layer CNN baseline, which collapsed at merely 15.54\% accuracy.
+	
+	\textbf{Impact Analysis of Experimental Improvements:} 
+	The ablation Table \ref{tab:task2} and corresponding training curves illustrate how interdependent optimizations sculpt learning dynamics. The Unoptimized Baseline exhibited classic overfitting: training accuracy rapidly approached 100\% while validation accuracy plateaued near 60.48\% with a massive generalization gap. Removing Data Augmentation restricted the model to exact pixel layouts, crippling generalization (64.57\%). 
+	
+	Similarly, omitting the Cosine Annealing scheduler resulted in severe validation volatility (65.52\%). The plotted curves for this ablation show massive fluctuations in validation loss, indicating that a static learning rate forces the optimizer to bounce chaotically around local minima. A scheduled decay was mathematically necessary to settle into stable regions. Finally, Dropout acted synergistically with augmentation to penalize over-reliance on specific neuronal pathways.
+    
+	\textbf{Error Analysis:} Confusion matrices reveal that misclassifications are highly concentrated among visually homologous breeds (e.g., confusing Staffordshire Bull Terriers with American Bulldogs or Pit Bulls). This confirms that intra-class morphological nuance remains the primary classification bottleneck.
+    
+    \textbf{Challenges Encountered:} 
+	Two primary challenges were encountered during the coursework:
+	\begin{enumerate}
+	    \item \textbf{Hardware Bottlenecks:} Initial experiments were conducted using an integrated GPU (AMD Radeon Graphics). The computational overhead for fully fine-tuning deep architectures like ResNet-50 and VGG-16 resulted in prohibitive training times. This was successfully addressed by migrating the workload to a high-performance cluster utilizing dual NVIDIA RTX A5000 GPUs, which allowed for a larger batch size (64) and accelerated tensor operations via CUDA.
+	    \item \textbf{Over-fitting on Small Datasets:} As observed in the baseline custom CNN and the VGG-16 experiments, the dataset's limited size easily leads to memorization. For instance, once the VGG backbone was unfrozen, the validation loss showed a distinct upward trajectory instead of decreasing. This was mitigated by saving only the best-performing checkpoint during training and, for the custom model, applying the robust regularization pipeline discussed above.
+	\end{enumerate}
+	
+	% --------------------------------------------------------------------------
+	% Conclusion
+	% --------------------------------------------------------------------------
+	\section{Conclusion}
+	\label{sec:conclusion}
+	
+	This coursework successfully engineered and critically evaluated CNNs for fine-grained image classification. Full fine-tuning of pretrained architectures like ResNet-50 yielded superior accuracy (91.77\%) due to robust spatial priors. Meanwhile, the bespoke multi-scale Custom CNN achieved a solid 73.56\% entirely from scratch. The systematic ablation study provided clear evidence that careful experimental design is essential. Synchronizing data augmentation, dropout, and learning rate scheduling is necessary for maximizing network generalization under constrained data conditions. Future work could explore attention mechanisms to further isolate critical fine-grained visual features.
+	
+	\begin{thebibliography}{99}
+        \tiny
+		\bibitem{ref1} O. M. Parkhi, A. Vedaldi, A. Zisserman, and C. V. Jawahar, ``Cats and Dogs,'' in \textit{IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 2012, pp. 3498--3505.
+		
+		\bibitem{ref2} K. He, X. Zhang, S. Ren, and J. Sun, ``Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification,'' in \textit{Proceedings of the IEEE International Conference on Computer Vision (ICCV)}, 2015, pp. 1026--1034.
+		
+		\bibitem{ref3} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep Residual Learning for Image Recognition,'' in \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 2016, pp. 770--778.
+		
+		\bibitem{ref4} N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, and R. Salakhutdinov, ``Dropout: A Simple Way to Prevent Neural Networks from Overfitting,'' \textit{The Journal of Machine Learning Research}, vol. 15, no. 1, pp. 1929--1958, 2014.
+		
+		\bibitem{ref5} K. Simonyan and A. Zisserman, ``Very Deep Convolutional Networks for Large-Scale Image Recognition,'' \textit{arXiv preprint arXiv:1409.1556}, 2014.
+        
+		\bibitem{ref6} PyTorch Documentation, ``Models and pre-trained weights,'' 2024. [Online]. Available: \url{https://pytorch.org/vision/stable/models.html}. [Accessed: 10-May-2024].
+	\end{thebibliography}
+	
+\end{document}

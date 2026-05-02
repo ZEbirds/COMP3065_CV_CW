@@ -1,0 +1,54 @@
+Starting Training Log: 4-Layer Shallow Baseline
+===========================================
+Epoch [001/50] - Train Loss: 3.5825, Train Acc: 3.56% | Val Loss: 3.4995, Val Acc: 6.76%
+Epoch [002/50] - Train Loss: 3.3873, Train Acc: 7.15% | Val Loss: 3.3986, Val Acc: 7.25%
+Epoch [003/50] - Train Loss: 3.2696, Train Acc: 10.03% | Val Loss: 3.2969, Val Acc: 9.57%
+Epoch [004/50] - Train Loss: 3.0640, Train Acc: 14.65% | Val Loss: 3.1818, Val Acc: 13.44%
+Epoch [005/50] - Train Loss: 2.7470, Train Acc: 21.79% | Val Loss: 3.1287, Val Acc: 14.47%
+Epoch [006/50] - Train Loss: 2.3114, Train Acc: 33.89% | Val Loss: 3.2714, Val Acc: 17.01%
+Epoch [007/50] - Train Loss: 1.7608, Train Acc: 48.48% | Val Loss: 3.5722, Val Acc: 15.73%
+Epoch [008/50] - Train Loss: 1.1725, Train Acc: 65.16% | Val Loss: 4.2424, Val Acc: 15.78%
+Epoch [009/50] - Train Loss: 0.6933, Train Acc: 78.64% | Val Loss: 5.4143, Val Acc: 14.80%
+Epoch [010/50] - Train Loss: 0.4000, Train Acc: 88.32% | Val Loss: 6.8865, Val Acc: 15.21%
+Epoch [011/50] - Train Loss: 0.2128, Train Acc: 93.29% | Val Loss: 8.6999, Val Acc: 16.22%
+Epoch [012/50] - Train Loss: 0.2325, Train Acc: 93.34% | Val Loss: 8.5171, Val Acc: 14.64%
+Epoch [013/50] - Train Loss: 0.1946, Train Acc: 93.94% | Val Loss: 8.7730, Val Acc: 16.43%
+Epoch [014/50] - Train Loss: 0.0967, Train Acc: 97.45% | Val Loss: 9.8953, Val Acc: 14.17%
+Epoch [015/50] - Train Loss: 0.1378, Train Acc: 96.77% | Val Loss: 10.1136, Val Acc: 14.83%
+Epoch [016/50] - Train Loss: 0.0711, Train Acc: 98.12% | Val Loss: 10.3092, Val Acc: 15.73%
+Epoch [017/50] - Train Loss: 0.0456, Train Acc: 98.80% | Val Loss: 12.1169, Val Acc: 14.28%
+Epoch [018/50] - Train Loss: 0.0388, Train Acc: 98.80% | Val Loss: 12.0455, Val Acc: 15.97%
+Epoch [019/50] - Train Loss: 0.1094, Train Acc: 97.17% | Val Loss: 11.7172, Val Acc: 15.86%
+Epoch [020/50] - Train Loss: 0.1295, Train Acc: 96.33% | Val Loss: 9.8652, Val Acc: 15.07%
+Epoch [021/50] - Train Loss: 0.0862, Train Acc: 97.74% | Val Loss: 10.7297, Val Acc: 15.43%
+Epoch [022/50] - Train Loss: 0.0500, Train Acc: 98.59% | Val Loss: 11.3546, Val Acc: 15.62%
+Epoch [023/50] - Train Loss: 0.0238, Train Acc: 99.40% | Val Loss: 11.3769, Val Acc: 15.67%
+Epoch [024/50] - Train Loss: 0.0130, Train Acc: 99.65% | Val Loss: 12.2147, Val Acc: 15.94%
+Epoch [025/50] - Train Loss: 0.0021, Train Acc: 99.97% | Val Loss: 13.1033, Val Acc: 15.51%
+Epoch [026/50] - Train Loss: 0.0019, Train Acc: 99.97% | Val Loss: 13.7065, Val Acc: 15.59%
+Epoch [027/50] - Train Loss: 0.0014, Train Acc: 99.95% | Val Loss: 13.6175, Val Acc: 16.08%
+Epoch [028/50] - Train Loss: 0.0073, Train Acc: 99.81% | Val Loss: 12.8000, Val Acc: 15.45%
+Epoch [029/50] - Train Loss: 0.0125, Train Acc: 99.78% | Val Loss: 13.2079, Val Acc: 15.10%
+Epoch [030/50] - Train Loss: 0.1725, Train Acc: 95.22% | Val Loss: 10.2586, Val Acc: 13.90%
+Epoch [031/50] - Train Loss: 0.1760, Train Acc: 94.76% | Val Loss: 11.9650, Val Acc: 15.13%
+Epoch [032/50] - Train Loss: 0.1242, Train Acc: 96.52% | Val Loss: 10.8461, Val Acc: 15.26%
+Epoch [033/50] - Train Loss: 0.0433, Train Acc: 98.86% | Val Loss: 11.9940, Val Acc: 15.48%
+Epoch [034/50] - Train Loss: 0.0073, Train Acc: 99.84% | Val Loss: 12.1615, Val Acc: 15.40%
+Epoch [035/50] - Train Loss: 0.0022, Train Acc: 99.97% | Val Loss: 13.0809, Val Acc: 15.21%
+Epoch [036/50] - Train Loss: 0.0052, Train Acc: 99.89% | Val Loss: 12.5521, Val Acc: 15.04%
+Epoch [037/50] - Train Loss: 0.0138, Train Acc: 99.84% | Val Loss: 12.5839, Val Acc: 15.18%
+Epoch [038/50] - Train Loss: 0.0156, Train Acc: 99.67% | Val Loss: 13.7204, Val Acc: 15.56%
+Epoch [039/50] - Train Loss: 0.0912, Train Acc: 97.58% | Val Loss: 12.4066, Val Acc: 16.11%
+Epoch [040/50] - Train Loss: 0.1114, Train Acc: 96.74% | Val Loss: 11.1150, Val Acc: 15.02%
+Epoch [041/50] - Train Loss: 0.0634, Train Acc: 98.51% | Val Loss: 11.9806, Val Acc: 14.34%
+Epoch [042/50] - Train Loss: 0.1425, Train Acc: 96.41% | Val Loss: 10.6497, Val Acc: 14.06%
+Epoch [043/50] - Train Loss: 0.0578, Train Acc: 98.40% | Val Loss: 12.5160, Val Acc: 14.69%
+Epoch [044/50] - Train Loss: 0.0412, Train Acc: 98.70% | Val Loss: 11.9628, Val Acc: 14.99%
+Epoch [045/50] - Train Loss: 0.0286, Train Acc: 99.24% | Val Loss: 12.4054, Val Acc: 15.18%
+Epoch [046/50] - Train Loss: 0.0145, Train Acc: 99.62% | Val Loss: 12.8034, Val Acc: 15.40%
+Epoch [047/50] - Train Loss: 0.0156, Train Acc: 99.62% | Val Loss: 12.0565, Val Acc: 14.61%
+Epoch [048/50] - Train Loss: 0.0121, Train Acc: 99.62% | Val Loss: 13.4410, Val Acc: 14.53%
+Epoch [049/50] - Train Loss: 0.0141, Train Acc: 99.59% | Val Loss: 13.5689, Val Acc: 15.29%
+Epoch [050/50] - Train Loss: 0.0286, Train Acc: 99.18% | Val Loss: 14.0637, Val Acc: 14.85%
+
+Training completed. Best Val Acc: 17.01% achieved at Epoch 6.

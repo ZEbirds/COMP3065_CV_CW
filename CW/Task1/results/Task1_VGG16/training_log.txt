@@ -1,0 +1,33 @@
+Task 1: Transfer Learning Log (VGG16)
+--------------------------------
+[FE] Epoch [001/030] - Train Loss: 1.2629, Train Acc: 62.50% | Val Loss: 0.6386, Val Acc: 79.64%
+[FE] Epoch [002/030] - Train Loss: 0.6007, Train Acc: 81.93% | Val Loss: 0.6597, Val Acc: 80.76%
+[FE] Epoch [003/030] - Train Loss: 0.5131, Train Acc: 84.76% | Val Loss: 0.7912, Val Acc: 78.22%
+[FE] Epoch [004/030] - Train Loss: 0.4437, Train Acc: 88.83% | Val Loss: 0.6388, Val Acc: 82.28%
+[FE] Epoch [005/030] - Train Loss: 0.3930, Train Acc: 90.19% | Val Loss: 0.9238, Val Acc: 79.37%
+[FE] Epoch [006/030] - Train Loss: 0.4005, Train Acc: 89.78% | Val Loss: 0.8376, Val Acc: 82.42%
+[FE] Epoch [007/030] - Train Loss: 0.3858, Train Acc: 90.60% | Val Loss: 0.6807, Val Acc: 83.54%
+[FE] Epoch [008/030] - Train Loss: 0.3013, Train Acc: 92.64% | Val Loss: 0.7744, Val Acc: 83.97%
+[FE] Epoch [009/030] - Train Loss: 0.4246, Train Acc: 91.68% | Val Loss: 1.1317, Val Acc: 80.35%
+[FE] Epoch [010/030] - Train Loss: 0.4696, Train Acc: 90.71% | Val Loss: 0.9897, Val Acc: 83.37%
+[FT] Epoch [011/030] - Train Loss: 0.2012, Train Acc: 94.73% | Val Loss: 0.5611, Val Acc: 84.98%
+[FT] Epoch [012/030] - Train Loss: 0.0997, Train Acc: 97.28% | Val Loss: 0.5331, Val Acc: 85.91%
+[FT] Epoch [013/030] - Train Loss: 0.0861, Train Acc: 97.72% | Val Loss: 0.5635, Val Acc: 86.05%
+[FT] Epoch [014/030] - Train Loss: 0.0627, Train Acc: 98.07% | Val Loss: 0.5573, Val Acc: 86.07%
+[FT] Epoch [015/030] - Train Loss: 0.0701, Train Acc: 98.18% | Val Loss: 0.5804, Val Acc: 86.15%
+[FT] Epoch [016/030] - Train Loss: 0.0468, Train Acc: 98.72% | Val Loss: 0.5635, Val Acc: 87.22%
+[FT] Epoch [017/030] - Train Loss: 0.0332, Train Acc: 98.99% | Val Loss: 0.6413, Val Acc: 85.66%
+[FT] Epoch [018/030] - Train Loss: 0.0457, Train Acc: 98.61% | Val Loss: 0.5846, Val Acc: 85.34%
+[FT] Epoch [019/030] - Train Loss: 0.0430, Train Acc: 98.91% | Val Loss: 0.5952, Val Acc: 85.85%
+[FT] Epoch [020/030] - Train Loss: 0.0429, Train Acc: 98.80% | Val Loss: 0.6393, Val Acc: 84.98%
+[FT] Epoch [021/030] - Train Loss: 0.0517, Train Acc: 98.42% | Val Loss: 0.6906, Val Acc: 84.16%
+[FT] Epoch [022/030] - Train Loss: 0.0762, Train Acc: 97.83% | Val Loss: 0.7220, Val Acc: 83.05%
+[FT] Epoch [023/030] - Train Loss: 0.0497, Train Acc: 98.51% | Val Loss: 0.5877, Val Acc: 85.34%
+[FT] Epoch [024/030] - Train Loss: 0.0353, Train Acc: 98.86% | Val Loss: 0.6363, Val Acc: 85.66%
+[FT] Epoch [025/030] - Train Loss: 0.0240, Train Acc: 99.40% | Val Loss: 0.7244, Val Acc: 85.15%
+[FT] Epoch [026/030] - Train Loss: 0.0191, Train Acc: 99.46% | Val Loss: 0.6108, Val Acc: 87.24%
+[FT] Epoch [027/030] - Train Loss: 0.0210, Train Acc: 99.21% | Val Loss: 0.6937, Val Acc: 85.80%
+[FT] Epoch [028/030] - Train Loss: 0.0149, Train Acc: 99.51% | Val Loss: 0.7318, Val Acc: 85.96%
+[FT] Epoch [029/030] - Train Loss: 0.0210, Train Acc: 99.40% | Val Loss: 0.6851, Val Acc: 86.13%
+[FT] Epoch [030/030] - Train Loss: 0.0236, Train Acc: 99.29% | Val Loss: 0.7180, Val Acc: 85.39%
+Training completed. Best Val Acc: 87.24% achieved at Epoch 26.
